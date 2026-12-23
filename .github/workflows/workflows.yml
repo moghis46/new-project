@@ -1,0 +1,44 @@
+name: CI/CD pipeline
+on:
+    push:
+      branches:
+            -master
+jobs:
+    Starting-point:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "1 job completed"
+    Component-A:
+        needs: Starting-point
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "2 job completed"
+    Component-B:
+        needs: Starting-point
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "3 job completed"
+    Component-C:
+        needs: Starting-point
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "3 job completed"
+    Produce-Artifacts:
+        needs: [Component-A,Component-B,Component-C]
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "4 job completed"
+    Deploy-Application:
+        needs: Produce-Artifacts
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "5 job completed"
+    Rolling-Back:
+        needs: Produce-Artifacts
+        runs-on: ubuntu-latest
+        if: failure()
+        steps:
+            - run: echo "skipped" 
+    
+ 
+
